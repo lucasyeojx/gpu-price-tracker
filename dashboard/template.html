@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Rental Price Tracker — H100, A100, B200</title>
+<style>
+:root { color-scheme: light; --bg:#ffffff; --panel:#f7f7f5; --fg:#1a1a1a; --muted:#666666; --line:#e4e4e0; --grid:#e7e7e7; --axis:#c2c2c2; --tip:#ffffff;
+  --s-h100:#257de0; --s-a100:#f47230; --s-b200:#00b894; --up:#c62828; --down:#0a7d33; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --panel:#222222; --fg:#efefef; --muted:#9c9c9c; --line:#333333; --grid:#303030; --axis:#474747; --tip:#2a2a2a;
+  --s-h100:#338ced; --s-a100:#e76624; --s-b200:#00a888; --up:#ef6b6b; --down:#3fbf6a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 28px; margin: 0 0 8px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+h3 { font-size: 13px; font-weight: 600; margin: 0; color: var(--muted); }
+p { margin: 0; line-height: 1.55; max-width: 66em; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+.controls .check { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); }
+.controls .check input { width: auto; }
+select, input, button { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; }
+button { cursor: pointer; width: auto; }
+button:hover { background: var(--panel); }
+.seg { display: flex; gap: 0; }
+.seg button { border-radius: 0; flex: 1; }
+.seg button:first-child { border-radius: 8px 0 0 8px; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button + button { border-left: none; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.card h3 { display: flex; align-items: center; gap: 8px; }
+.card h3 i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.hero { font-size: 30px; line-height: 1.1; }
+.hero small { font-size: 13px; color: var(--muted); margin-left: 4px; }
+.deltas { display: flex; gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.deltas .up { color: var(--up); } .deltas .down { color: var(--down); } .deltas .flat { color: var(--muted); }
+.chart { position: relative; min-height: 420px; width: 100%; }
+.chart svg { display: block; overflow: visible; }
+.chart .tick text, .axl { fill: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart .domain, .chart .tick line { stroke: var(--axis); }
+.grid line { stroke: var(--grid); }
+.endlab { font-size: 13px; fill: var(--fg); }
+.tip { position: absolute; pointer-events: none; background: var(--tip); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.15); border-radius: 8px; padding: 8px 11px; font-size: 12px; line-height: 1.55; min-width: 170px; z-index: 5; font-variant-numeric: tabular-nums; }
+.tip .row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+.tip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.tip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.legend .hollow { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--muted); background: transparent; }
+.tablewrap { overflow-x: auto; max-height: 460px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--bg); }
+.n { text-align: right; }
+.dict td { white-space: normal; vertical-align: top; line-height: 1.45; }
+.dict td:first-child { white-space: nowrap; }
+.dict { border: none; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.about p + p, .about h3 + p { margin-top: 8px; }
+.about h3 { margin-top: 18px; color: var(--fg); font-size: 15px; }
+a { color: #257de0; }
+.note { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+.formula { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; line-height: 1.75; overflow-x: auto; white-space: pre; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { line-height: 1.55; max-width: 66em; }
+.fwd-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.fwd-panels .chart { min-height: 240px; }
+.fwd-panels h5 { margin: 0 0 4px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.fwd-panels h5 i, .legend i.dash { width: 14px; height: 0; border-top: 2px dashed var(--muted); background: transparent; border-radius: 0; }
+.fwd-panels h5 i.sw { width: 10px; height: 10px; border: none; border-radius: 2px; }
+.mo-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 6px 0 14px; }
+.mo-controls label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+.rowhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GPU rental prices: H100, A100 and B200, day by day</h1>
+    <p>Daily readings of Silicon Data's GPU rental price indices, in US dollars per GPU-hour. Each index is a standardized, like-for-like hourly rate for renting one GPU from neo-cloud providers and GPU marketplaces (hyperscalers such as AWS, Azure and Google Cloud are published separately and are not included here).</p>
+    <p class="muted" style="margin-top:8px"><a href="#about" style="color:inherit">What each number means and where it comes from ↓</a></p>
+    <p class="muted" style="margin-top:4px">Data: Silicon Data Indices (silicondata.com), tickers SDH100RT, SDA100RT and SDB200RT, collected daily from the public index pages and, for earlier dates, from Internet Archive Wayback Machine captures of those pages. <span id="coverage"></span> Page built <span id="built"></span>.</p>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="controls">
+    <label>Date range<div class="seg" id="range"></div></label>
+    <label>Show<select id="view">
+      <option value="price">Price (USD per GPU-hour)</option>
+      <option value="index">Change since start of range (start = 100)</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="cards"> Include sparse early readings (before the daily series)</label>
+    <label>Download CSV<span style="display:flex; gap:8px"><button id="dl" type="button">Spot prices</button><button id="dl_fwd" type="button">Forward curves</button></span></label>
+  </section>
+
+  <section>
+    <div class="rowhead"><h2 id="c_title"></h2><span class="muted" id="c_range"></span></div>
+    <p class="muted" id="c_sub" style="margin-bottom:8px"></p>
+    <div class="chart" id="c_main"></div>
+    <div class="legend" id="leg"></div>
+  </section>
+
+  <section>
+    <h2>Price gaps between the GPUs</h2>
+    <p class="muted" style="margin-bottom:8px">How many times the A100 price each GPU costs per hour, on each day. A rising line means that GPU is getting more expensive relative to the A100.</p>
+    <div class="chart" id="c_ratio" style="min-height:300px"></div>
+  </section>
+
+  <section id="forward">
+    <div class="rowhead"><h2>Forward curve and spread</h2><span class="muted" id="f_asof"></span></div>
+    <p style="margin-bottom:6px">Silicon Data also publishes a daily forward curve for each GPU. The <b>term rate</b> is what it costs today to lock in a rental of a given length (for example 6 months). The <b>implied forward rate</b> is the rental price the term rates imply for a one-month rental starting that many months from now. The <b>spread</b> here is forward (or term) rate minus today's spot price: positive means the market prices that month above spot (contango), negative means below (backwardation).</p>
+    <p class="muted" id="f_hist" style="margin-bottom:12px"></p>
+    <h4 style="margin:0 0 2px; font-size:15px">Latest curves</h4>
+    <p class="muted" style="margin-bottom:6px">Months ahead on the horizontal axis; month 0 is spot. Each panel has its own vertical scale so the shape is visible.</p>
+    <div class="fwd-panels" id="f_curves"></div>
+    <div class="legend"><span><i style="background:var(--muted)"></i>Implied forward rate (solid)</span><span><i class="dash"></i>Term rate (dashed)</span></div>
+
+    <div class="mo-controls" style="margin-top:22px">
+      <label>Spread of<select id="f_curve"><option value="forward_rate">Implied forward rate − spot</option><option value="term_rate">Term rate − spot</option></select></label>
+      <label>Months ahead<select id="f_tenor"></select></label>
+      <label>Units<select id="f_unit"><option value="usd">US dollars per GPU-hour</option><option value="pct">% of spot</option></select></label>
+    </div>
+    <h4 style="margin:6px 0 2px; font-size:15px" id="f_title"></h4>
+    <p class="muted" style="margin-bottom:6px">One point per curve date. Dashed line = zero spread.</p>
+    <div class="chart" id="c_spread" style="min-height:320px"></div>
+
+    <div class="tablewrap" style="margin-top:14px; max-height:none"><table>
+      <thead><tr><th>GPU</th><th class="n">Months ahead</th><th class="n">Term rate</th><th class="n">Implied forward</th><th class="n">Forward − spot</th><th class="n">Forward − spot %</th><th class="n">Term − spot</th></tr></thead>
+      <tbody id="f_rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="rowhead"><h2>Daily readings</h2><span class="muted" id="t_count"></span></div>
+    <p class="muted" style="margin-bottom:8px">Every value shown in the charts for the selected range, newest first. “Method” says where each value came from (see the data dictionary below).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Date</th><th class="n">H100 ($/GPU-hr)</th><th class="n">A100 ($/GPU-hr)</th><th class="n">B200 ($/GPU-hr)</th><th>Method</th></tr></thead>
+      <tbody id="t_rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>What the numbers mean (data dictionary)</h2>
+    <div class="tablewrap" style="max-height:none"><table class="dict">
+      <thead><tr><th>Column in prices.csv</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>date</code></td><td>The day the index value applies to (Silicon Data publishes one value per day, at roughly 11:00–12:15 New York time).</td></tr>
+        <tr><td><code>gpu</code>, <code>ticker</code></td><td>NVIDIA H100 (<code>SDH100RT</code>), A100 (<code>SDA100RT</code>) or B200 (<code>SDB200RT</code>). The tickers are Silicon Data's Bloomberg tickers for the neo-cloud index.</td></tr>
+        <tr><td><code>price_usd_per_hr</code></td><td>Index value in US dollars per GPU-hour, as published (2 decimals).</td></tr>
+        <tr><td><code>method</code></td><td><code>table</code>: read from the index page's table of the last 30 daily readings, the primary source. <code>card</code>: read from the “Other Silicon Indices” price cards on an archived page captured before the daily table existed; the date is inferred from the capture time (see Method).</td></tr>
+        <tr><td><code>source</code></td><td><code>live</code>: scraped from silicondata.com by the daily job. <code>wayback</code>: recovered from an Internet Archive capture.</td></tr>
+        <tr><td><code>observed_at</code></td><td>When the page was fetched or captured (UTC). If a value appears more than once, the most recent observation is kept, so later revisions by Silicon Data replace earlier ones.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap" style="max-height:none; margin-top:12px"><table class="dict">
+      <thead><tr><th>Column in forwards.csv</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>date</code></td><td>The curve's date, from Silicon Data's “As of …” label (curves are recalculated every business day).</td></tr>
+        <tr><td><code>tenor_months</code></td><td>Months ahead, 0 to 6. Month 0 is spot and equals that day's index value.</td></tr>
+        <tr><td><code>term_rate</code></td><td>USD per GPU-hour to lock in a rental lasting this many months, starting today (Silicon Data's “term structure”).</td></tr>
+        <tr><td><code>forward_rate</code></td><td>USD per GPU-hour implied for a one-month rental starting this many months from now, derived from the term rates by no-arbitrage (Silicon Data's “implied forward rate”).</td></tr>
+        <tr><td><code>source</code>, <code>observed_at</code></td><td>As for prices.csv.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>What the index measures</h3>
+    <p>Silicon Data describes each index as the realized, standardized hourly price of renting one GPU, built from observations across neo-cloud providers and GPU marketplaces. Each observation is adjusted for machine specification, rental term, platform performance and location; outliers are removed and each day's value is independently validated before publication. Hyperscaler prices are a separate reading and are not in this dataset.</p>
+
+    <h3>Sources</h3>
+    <ul style="margin:6px 0 0; padding-left:1.2em; line-height:1.7">
+      <li>Silicon Data index pages: <a href="https://www.silicondata.com/products/silicon-index/h100">H100</a>, <a href="https://www.silicondata.com/products/silicon-index/a100">A100</a>, <a href="https://www.silicondata.com/products/silicon-index/b200">B200</a>; <a href="https://www.silicondata.com/products/silicon-index/methodology">index methodology</a>; <a href="https://www.silicondata.com/products/forward-curve">GPU forward curve</a></li>
+      <li>Internet Archive Wayback Machine: <a href="https://web.archive.org/web/*/silicondata.com/products/silicon-index/*">captures of the index pages</a></li>
+    </ul>
+    <p class="muted" style="margin-top:10px">© Silicon Data (Silicon Derivatives Inc.). Index values are Silicon Data's; shown here for non-commercial academic use. Full history and hyperscaler readings are available from Silicon Data directly.</p>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div class="formula">daily series      each day's job reads the 30 most recent daily values on each GPU's page and keeps
+                  the latest observation per (date, GPU), so missed days and revisions are filled in
+history           archived captures from 30 Oct 2026 on carry the same 30-day table, giving a
+                  continuous daily series from about 30 Sep 2026
+early readings    older captures (from 28 Jul 2026) only show one latest price per GPU in their cards;
+                  date = previous day if captured before 14:00 UTC, capture date if at or after
+                  17:30 UTC; captures in between are dropped (the day's value appears ~11:00-12:15 New York time)
+change            7-day / 30-day change = latest value ÷ value on or before that many days earlier − 1
+indexed view      value ÷ first value in the selected range × 100
+spread ($)        forward rate(m) − spot,  where spot = month 0 of the same curve (= that day's index)
+spread (%)        (forward rate(m) − spot) ÷ spot × 100;  the term-rate version swaps in term rate(m)</div>
+  </section>
+
+  <details>
+    <summary>Caveats</summary>
+    <ul>
+      <li>Early readings (method <code>card</code>) are sparse and their dates are inferred from when the Internet Archive happened to capture the page. <span id="card_check"></span></li>
+      <li>Forward curves have no history before the daily job started: Silicon Data's page shows only the latest curve, and archived copies from before late October 2026 did not keep the curve data. Full forward history is sold by Silicon Data.</li>
+      <li>The public curve runs to 6 months ahead; longer tenors (to 36 months) are only in Silicon Data's portal.</li>
+      <li>Gaps in the line mean no value was available for those days; nothing is interpolated.</li>
+      <li>Values are published to 2 decimals, so day-to-day moves of $0.01 are within rounding.</li>
+      <li>The index is a benchmark across many providers; any single provider's list price can differ.</li>
+    </ul>
+  </details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const DATA = /*__DATA_JSON__*/[];
+const FWD = /*__FORWARD_JSON__*/[];
+const META = /*__META_JSON__*/{};
+const GPUS = [
+  { key: 'h100', name: 'H100', ticker: 'SDH100RT', color: 'var(--s-h100)' },
+  { key: 'a100', name: 'A100', ticker: 'SDA100RT', color: 'var(--s-a100)' },
+  { key: 'b200', name: 'B200', ticker: 'SDB200RT', color: 'var(--s-b200)' },
+];
+const RANGES = [['30D', 30], ['90D', 90], ['6M', 182], ['All', 0]];
+const parse = d3.utcParse('%Y-%m-%d');
+const fmtDate = d3.utcFormat('%-d %b %Y');
+const fmtShort = d3.utcFormat('%-d %b');
+const usd = (v) => '$' + v.toFixed(2);
+const pct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v * 100).toFixed(1) + '%';
+
+if (!DATA.length) {
+  // Opened the template itself (or a build with an empty CSV): say so instead of showing empty charts.
+  const n = document.createElement('p'); n.className = 'note';
+  n.textContent = 'No data embedded. This is the dashboard template: run "python build_dashboard.py" and open docs/index.html, which has the data.';
+  document.querySelector('.wrap').prepend(n);
+}
+for (const r of DATA) { r.d = parse(r.date); r.p = +r.price_usd_per_hr; }
+const LAST = d3.max(DATA, (r) => r.d);
+const S = { range: 90, view: 'price', cards: false };
+
+document.getElementById('built').textContent = META.built_at || '';
+const tableStart = d3.min(DATA.filter((r) => r.method === 'table'), (r) => r.d);
+document.getElementById('coverage').textContent = DATA.length
+  ? `Daily series from ${fmtDate(tableStart)} to ${fmtDate(LAST)}${DATA.some((r) => r.method === 'card') ? `; sparse early readings from ${fmtDate(d3.min(DATA, (r) => r.d))}` : ''}.`
+  : '';
+if (META.card_check) document.getElementById('card_check').textContent = META.card_check;
+
+// ---------------------------------------------------------------- KPI cards
+function valueOnOrBefore(rows, d) { let best = null; for (const r of rows) if (r.d <= d && (!best || r.d > best.d)) best = r; return best; }
+function kpis() {
+  const el = document.getElementById('kpis'); el.replaceChildren();
+  for (const g of GPUS) {
+    const rows = DATA.filter((r) => r.gpu === g.key && r.method === 'table');
+    if (!rows.length) continue;
+    const last = rows.reduce((a, b) => (b.d > a.d ? b : a));
+    const ch = (days) => { const prev = valueOnOrBefore(rows, d3.utcDay.offset(last.d, -days)); return prev ? last.p / prev.p - 1 : null; };
+    const card = document.createElement('div'); card.className = 'card';
+    const h = document.createElement('h3'); const sw = document.createElement('i'); sw.style.background = g.color;
+    h.append(sw, `${g.name} · ${g.ticker}`);
+    const hero = document.createElement('div'); hero.className = 'hero'; hero.textContent = usd(last.p);
+    const sm = document.createElement('small'); sm.textContent = 'per GPU-hour'; hero.append(sm);
+    const del = document.createElement('div'); del.className = 'deltas';
+    for (const [lab, days] of [['7 days', 7], ['30 days', 30]]) {
+      const v = ch(days); const s = document.createElement('span');
+      if (v === null) { s.className = 'flat'; s.textContent = `${lab}: n/a`; }
+      else { s.className = Math.abs(v) < 0.0005 ? 'flat' : v > 0 ? 'up' : 'down'; s.textContent = `${v > 0 ? '▲' : v < 0 ? '▼' : '■'} ${pct(v)} over ${lab}`; }
+      del.append(s);
+    }
+    const asof = document.createElement('div'); asof.className = 'muted'; asof.textContent = `As of ${fmtDate(last.d)}. ▲ = more expensive.`;
+    card.append(h, hero, del);
+    const fd = FWD.filter((p) => p.gpu === g.key).map((p) => p.date).sort().pop();
+    const f6 = fd && FWD.filter((p) => p.gpu === g.key && p.date === fd && +p.tenor_months > 0).sort((a, b) => b.tenor_months - a.tenor_months)[0];
+    const f0 = fd && FWD.find((p) => p.gpu === g.key && p.date === fd && +p.tenor_months === 0);
+    if (f6 && f0) {
+      const fr = document.createElement('div'); fr.className = 'deltas';
+      const v = f6.forward_rate / f0.forward_rate - 1;
+      fr.textContent = `${f6.tenor_months}M implied forward ${usd(+f6.forward_rate)}: ${signed(f6.forward_rate - f0.forward_rate, (a) => '$' + a.toFixed(2))} (${pct(v)}) vs spot`;
+      card.append(fr);
+    }
+    card.append(asof); el.append(card);
+  }
+}
+
+// ---------------------------------------------------------------- helpers
+function tipFor(el) { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); return t; }
+function placeTip(el, tip, px, py) {
+  const W = el.clientWidth; tip.hidden = false;
+  let x = px + 14; if (x + tip.offsetWidth > W) x = px - tip.offsetWidth - 14;
+  tip.style.left = Math.max(0, x) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+}
+function visible() {
+  const from = S.range ? d3.utcDay.offset(LAST, -S.range + 1) : null;
+  return DATA.filter((r) => (S.cards || r.method === 'table') && (!from || r.d >= from));
+}
+// split a sorted daily series into runs of consecutive days (gaps are not bridged)
+function runs(pts) { const out = []; let cur = []; for (const p of pts) { if (cur.length && d3.utcDay.count(cur[cur.length - 1].d, p.d) > 1) { out.push(cur); cur = []; } cur.push(p); } if (cur.length) out.push(cur); return out; }
+
+// ---------------------------------------------------------------- line chart
+function lineChart(id, series, { yLabel, yFmt, tipFmt, baseline, height = 420, endLabels = true, allowNegative = false }) {
+  const el = document.getElementById(id); el.replaceChildren();
+  const all = series.flatMap((s) => s.pts);
+  if (!all.length) { el.textContent = 'No data in this range.'; return; }
+  const W = el.clientWidth || 900, H = height, m = { t: 18, r: endLabels ? 78 : 18, b: 40, l: 58 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', yLabel + ' over time');
+  let xd = d3.extent(all, (p) => p.d);
+  if (+xd[0] === +xd[1]) xd = [d3.utcDay.offset(xd[0], -3), d3.utcDay.offset(xd[1], 3)]; // a single date: give it room
+  const x = d3.scaleUtc().domain(xd).range([m.l, W - m.r]);
+  const ext = d3.extent(all, (p) => p.y); if (baseline !== undefined) { ext[0] = Math.min(ext[0], baseline); ext[1] = Math.max(ext[1], baseline); }
+  const pad = (ext[1] - ext[0]) * 0.08 || Math.max(Math.abs(ext[1]) * 0.2, 0.05);
+  const y = d3.scaleLinear().domain([allowNegative ? ext[0] - pad : Math.max(0, ext[0] - pad), ext[1] + pad]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  const spanDays = d3.utcDay.count(...x.domain());
+  const xFmt = spanDays > 150 ? d3.utcFormat('%b %Y') : fmtShort;
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(spanDays > 150 ? d3.utcMonth.every(W < 600 ? 2 : 1) : (W < 600 ? 4 : 8)).tickFormat(xFmt).tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(yFmt)).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('class', 'axl').attr('x', 2).attr('y', 2).attr('dy', '0.3em').text(yLabel);
+  if (baseline !== undefined) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(baseline)).attr('y2', y(baseline)).attr('stroke', 'var(--axis)').attr('stroke-dasharray', '4 3');
+
+  const labels = [];
+  for (const s of series) {
+    const daily = s.pts.filter((p) => p.method === 'table').sort((a, b) => a.d - b.d);
+    const sparse = s.pts.filter((p) => p.method !== 'table');
+    for (const run of runs(daily)) {
+      if (run.length === 1) svg.append('circle').attr('cx', x(run[0].d)).attr('cy', y(run[0].y)).attr('r', 3).attr('fill', s.color);
+      else svg.append('path').datum(run).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.y)));
+    }
+    svg.selectAll(null).data(sparse).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.y)).attr('r', 4)
+      .attr('fill', 'var(--bg)').attr('stroke', s.color).attr('stroke-width', 2);
+    const lastPt = s.pts.reduce((a, b) => (b.d > a.d ? b : a), s.pts[0]);
+    if (lastPt) labels.push({ s, p: lastPt, y: y(lastPt.y) });
+  }
+  if (endLabels) {
+    labels.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 16) labels[i].y = labels[i - 1].y + 16;
+    for (const L of labels) svg.append('text').attr('class', 'endlab').attr('x', x(L.p.d) + 8).attr('y', L.y).attr('dy', '0.35em').text(`${L.s.name} ${tipFmt(L.p.y)}`);
+  }
+
+  // crosshair + tooltip: nearest date, all series at that date
+  const tip = tipFor(el);
+  const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--axis)').attr('visibility', 'hidden');
+  const dots = svg.append('g');
+  const dates = [...new Set(all.map((p) => +p.d))].sort((a, b) => a - b);
+  const byDate = d3.group(all, (p) => +p.d);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev); const t = +x.invert(mx);
+      const i = d3.bisectCenter(dates, t); const d = dates[i]; const px = x(new Date(d));
+      cross.attr('x1', px).attr('x2', px).attr('visibility', 'visible');
+      const pts = byDate.get(d) || [];
+      dots.selectAll('circle').data(pts).join('circle').attr('cx', px).attr('cy', (p) => y(p.y)).attr('r', 4.5)
+        .attr('fill', (p) => series.find((s) => s.key === p.gpu).color).attr('stroke', 'var(--bg)').attr('stroke-width', 2);
+      const head = document.createElement('div'); head.style.fontWeight = '600'; head.textContent = fmtDate(new Date(d));
+      const rows = series.map((s) => { const p = pts.find((q) => q.gpu === s.key); if (!p) return null;
+        const r = document.createElement('div'); r.className = 'row'; const a = document.createElement('span'); const sw = document.createElement('i'); sw.style.background = s.color; a.append(sw, s.name);
+        const b = document.createElement('span'); b.textContent = tipFmt(p.y) + (p.method === 'card' ? ' *' : ''); r.append(a, b); return r; }).filter(Boolean);
+      const extra = pts.some((p) => p.method === 'card') ? [Object.assign(document.createElement('div'), { className: 'muted', textContent: '* early reading, date inferred' })] : [];
+      tip.replaceChildren(head, ...rows, ...extra);
+      placeTip(el, tip, px, d3.pointer(ev)[1]);
+    })
+    .on('pointerleave', () => { tip.hidden = true; cross.attr('visibility', 'hidden'); dots.selectAll('circle').remove(); });
+}
+
+function legend() {
+  const el = document.getElementById('leg'); el.replaceChildren();
+  for (const g of GPUS) { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = g.color; s.append(i, `${g.name} (${g.ticker})`); el.append(s); }
+  if (S.cards) { const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'hollow'; s.append(i, 'Early reading (sparse, date inferred)'); el.append(s); }
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  const rows = visible();
+  const from = d3.min(rows, (r) => r.d), to = d3.max(rows, (r) => r.d);
+  document.getElementById('c_range').textContent = rows.length ? `${fmtDate(from)} – ${fmtDate(to)}` : '';
+  let series;
+  if (S.view === 'price') {
+    document.getElementById('c_title').textContent = 'Rental price per GPU-hour';
+    document.getElementById('c_sub').textContent = 'US dollars per GPU-hour, neo-cloud index. Hover for the values on any day.';
+    series = GPUS.map((g) => ({ ...g, pts: rows.filter((r) => r.gpu === g.key).map((r) => ({ ...r, y: r.p })) }));
+    lineChart('c_main', series, { yLabel: 'USD per GPU-hour', yFmt: (v) => '$' + v.toFixed(2), tipFmt: usd });
+  } else {
+    document.getElementById('c_title').textContent = 'Change since the start of the range';
+    document.getElementById('c_sub').textContent = 'Each GPU’s price divided by its first value in the range, × 100. Lets you compare relative moves of GPUs that cost very different amounts. 110 = 10% more expensive than at the start.';
+    series = GPUS.map((g) => { const pts = rows.filter((r) => r.gpu === g.key).sort((a, b) => a.d - b.d); const base = pts.length ? pts[0].p : 1;
+      return { ...g, pts: pts.map((r) => ({ ...r, y: r.p / base * 100 })) }; });
+    lineChart('c_main', series, { yLabel: 'Index (start = 100)', yFmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(1), baseline: 100 });
+  }
+  legend();
+
+  // ratio to A100, only on dates where both exist
+  const a100 = new Map(rows.filter((r) => r.gpu === 'a100').map((r) => [r.date, r]));
+  const ratio = GPUS.filter((g) => g.key !== 'a100').map((g) => ({ ...g, pts: rows.filter((r) => r.gpu === g.key && a100.has(r.date))
+    .map((r) => ({ ...r, y: r.p / a100.get(r.date).p, method: r.method === 'table' && a100.get(r.date).method === 'table' ? 'table' : 'card' })) }));
+  lineChart('c_ratio', ratio, { yLabel: '× A100 price', yFmt: (v) => v.toFixed(1) + '×', tipFmt: (v) => v.toFixed(2) + '×', height: 300 });
+
+  // table
+  const tb = document.getElementById('t_rows'); tb.replaceChildren();
+  const byDate = d3.groups(rows, (r) => r.date).sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  for (const [date, rs] of byDate) {
+    const tr = document.createElement('tr');
+    const td = (t, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = t; return c; };
+    tr.append(td(fmtDate(parse(date))));
+    for (const g of GPUS) { const r = rs.find((q) => q.gpu === g.key); tr.append(td(r ? usd(r.p) : '–', 'n')); }
+    tr.append(td([...new Set(rs.map((r) => r.method === 'table' ? 'daily table' : 'early reading'))].join(', ')));
+    tb.append(tr);
+  }
+  document.getElementById('t_count').textContent = `${byDate.length} days`;
+}
+
+// ---------------------------------------------------------------- forward curve & spread
+for (const p of FWD) { p.d = parse(p.date); p.m = +p.tenor_months; p.term = +p.term_rate; p.fwd = +p.forward_rate; }
+const FDATES = [...new Set(FWD.map((p) => p.date))].sort();
+const FLAST = FDATES[FDATES.length - 1];
+const F = { curve: 'forward_rate', tenor: 6, unit: 'usd' };
+const spotOf = (date, gpu) => { const p = FWD.find((q) => q.date === date && q.gpu === gpu && q.m === 0); return p ? p.fwd : null; };
+const signed = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+
+function curvePanel(el, g, pts) {
+  const W = el.clientWidth || 360, H = 240, m = { t: 14, r: 14, b: 36, l: 52 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `${g.name} term and forward curve`);
+  const x = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.m)]).range([m.l, W - m.r]);
+  const ext = d3.extent(pts.flatMap((p) => [p.term, p.fwd])); const pad = (ext[1] - ext[0]) * 0.15 || 0.05;
+  const y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((s) => s.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(pts.length).tickFormat((v) => v === 0 ? 'spot' : v + 'M').tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => '$' + v.toFixed(2))).call((s) => s.select('.domain').remove());
+  const line = (k) => d3.line().x((p) => x(p.m)).y((p) => y(p[k]));
+  svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', g.color).attr('stroke-width', 2).attr('stroke-dasharray', '5 4').attr('d', line('term'));
+  svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', g.color).attr('stroke-width', 2).attr('d', line('fwd'));
+  const tip = tipFor(el);
+  svg.selectAll(null).data(pts).join('circle').attr('cx', (p) => x(p.m)).attr('cy', (p) => y(p.fwd)).attr('r', 4).attr('fill', g.color).attr('stroke', 'var(--bg)').attr('stroke-width', 2);
+  // wide invisible hit targets, one per tenor
+  const step = (x(1) - x(0)) || 40;
+  svg.selectAll(null).data(pts).join('rect').attr('x', (p) => x(p.m) - step / 2).attr('y', m.t).attr('width', step).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, p) => {
+      const spot = pts.find((q) => q.m === 0).fwd;
+      const rows = [[p.m === 0 ? 'Spot' : `${p.m} month${p.m > 1 ? 's' : ''} ahead`, ''], ['Implied forward', usd(p.fwd)], ['Term rate', usd(p.term)],
+        ...(p.m ? [['Forward − spot', `${signed(p.fwd - spot, (v) => '$' + v.toFixed(3))} (${pct(p.fwd / spot - 1)})`]] : [])];
+      tip.replaceChildren(...rows.map(([a, b], i) => { const r = document.createElement('div'); r.className = 'row'; if (!i) r.style.fontWeight = '600';
+        const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; r.append(s1, s2); return r; }));
+      placeTip(el, tip, x(p.m), d3.pointer(ev, el)[1]);
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+}
+
+function renderForward() {
+  const sec = document.getElementById('forward');
+  if (!FWD.length) { sec.hidden = true; return; }
+  document.getElementById('f_asof').textContent = `Latest curve: ${fmtDate(parse(FLAST))}`;
+  document.getElementById('f_hist').textContent = FDATES.length > 1
+    ? `${FDATES.length} daily curves, ${fmtDate(parse(FDATES[0]))} – ${fmtDate(parse(FLAST))}.`
+    : `Forward history starts on ${fmtDate(parse(FDATES[0]))}: the public page shows only the latest curve, so one curve is added each business day from then on.`;
+
+  const box = document.getElementById('f_curves'); box.replaceChildren();
+  for (const g of GPUS) {
+    const pts = FWD.filter((p) => p.date === FLAST && p.gpu === g.key).sort((a, b) => a.m - b.m);
+    if (!pts.length) continue;
+    const wrap = document.createElement('div');
+    const h = document.createElement('h5'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = g.color;
+    h.append(sw, `${g.name} · spot ${usd(pts[0].fwd)}`);
+    const c = document.createElement('div'); c.className = 'chart';
+    wrap.append(h, c); box.append(wrap); curvePanel(c, g, pts);
+  }
+
+  const lab = F.curve === 'forward_rate' ? 'Implied forward' : 'Term rate';
+  document.getElementById('f_title').textContent = `${lab} − spot, ${F.tenor} month${F.tenor > 1 ? 's' : ''} ahead${F.unit === 'pct' ? ' (% of spot)' : ' (USD per GPU-hour)'}`;
+  const series = GPUS.map((g) => ({ ...g, pts: FWD.filter((p) => p.gpu === g.key && p.m === F.tenor).map((p) => {
+    const spot = spotOf(p.date, p.gpu); if (!spot) return null;
+    const v = (F.curve === 'forward_rate' ? p.fwd : p.term) - spot;
+    return { d: p.d, date: p.date, gpu: p.gpu, method: 'table', y: F.unit === 'pct' ? v / spot * 100 : v };
+  }).filter(Boolean) }));
+  lineChart('c_spread', series, F.unit === 'pct'
+    ? { yLabel: 'Spread, % of spot', yFmt: (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%', tipFmt: (v) => signed(v, (a) => a.toFixed(2) + '%'), baseline: 0, height: 320, allowNegative: true }
+    : { yLabel: 'Spread, USD per GPU-hour', yFmt: (v) => (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2), tipFmt: (v) => signed(v, (a) => '$' + a.toFixed(3)), baseline: 0, height: 320, allowNegative: true });
+
+  const tb = document.getElementById('f_rows'); tb.replaceChildren();
+  for (const g of GPUS) {
+    const pts = FWD.filter((p) => p.date === FLAST && p.gpu === g.key).sort((a, b) => a.m - b.m);
+    const spot = pts.length ? pts[0].fwd : null;
+    for (const p of pts) {
+      const tr = document.createElement('tr');
+      const td = (t, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = t; return c; };
+      tr.append(td(p.m === 0 ? g.name : ''), td(p.m === 0 ? 'spot' : String(p.m), 'n'), td(usd(p.term), 'n'), td(usd(p.fwd), 'n'),
+        td(p.m ? signed(p.fwd - spot, (v) => '$' + v.toFixed(3)) : '–', 'n'), td(p.m ? pct(p.fwd / spot - 1) : '–', 'n'), td(p.m ? signed(p.term - spot, (v) => '$' + v.toFixed(3)) : '–', 'n'));
+      tb.append(tr);
+    }
+  }
+}
+const tenorSel = document.getElementById('f_tenor');
+for (let mth = 1; mth <= Math.max(1, d3.max(FWD, (p) => p.m) || 6); mth++) { const o = document.createElement('option'); o.value = mth; o.textContent = `${mth} month${mth > 1 ? 's' : ''}`; if (mth === F.tenor) o.selected = true; tenorSel.append(o); }
+tenorSel.onchange = (e) => { F.tenor = +e.target.value; renderForward(); };
+document.getElementById('f_curve').onchange = (e) => { F.curve = e.target.value; renderForward(); };
+document.getElementById('f_unit').onchange = (e) => { F.unit = e.target.value; renderForward(); };
+
+// ---------------------------------------------------------------- controls
+const seg = document.getElementById('range');
+for (const [lab, days] of RANGES) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.setAttribute('aria-pressed', String(days === S.range));
+  b.onclick = () => { S.range = days; for (const c of seg.children) c.setAttribute('aria-pressed', String(c === b)); render(); };
+  seg.append(b);
+}
+document.getElementById('view').onchange = (e) => { S.view = e.target.value; render(); };
+const cardsBox = document.getElementById('cards');
+cardsBox.disabled = !DATA.some((r) => r.method === 'card');
+cardsBox.onchange = (e) => {
+  S.cards = e.target.checked;
+  if (S.cards && S.range) { S.range = 0; for (const c of seg.children) c.setAttribute('aria-pressed', String(c.textContent === 'All')); }
+  render();
+};
+document.getElementById('dl').onclick = () => {
+  const cols = ['date', 'gpu', 'ticker', 'price_usd_per_hr', 'method', 'source', 'observed_at'];
+  const csv = [cols.join(','), ...DATA.map((r) => cols.map((c) => r[c]).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'gpu_rental_prices.csv'; a.click();
+};
+const dlCsv = (rows, cols, name) => {
+  const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => r[c]).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click();
+};
+document.getElementById('dl_fwd').onclick = () => dlCsv(FWD, ['date', 'gpu', 'ticker', 'tenor_months', 'term_rate', 'forward_rate', 'source', 'observed_at'], 'gpu_forward_curves.csv');
+document.getElementById('dl_fwd').disabled = !FWD.length;
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { render(); renderForward(); }, 150); });
+kpis();
+render();
+renderForward();
+</script>
+</body>
+</html>
