@@ -1,4 +1,4 @@
-"""Build the static dashboard (docs/index.html) from data/prices.csv.
+"""Build the static dashboard (docs/index.html) from data/prices.csv and data/forwards.csv.
 
 The page is self-contained apart from d3 (loaded from a CDN): the data is embedded,
 so it can be opened from disk, emailed, or served by GitHub Pages from /docs.
@@ -35,13 +35,18 @@ def main() -> int:
         rep = json.loads(REPORT.read_text(encoding="utf-8"))
         if rep.get("card_total"):
             meta["card_check"] = (
-                f"Where early readings and the daily table overlap, {rep['card_match']} of "
+                f"Where early readings and the daily series overlap, {rep['card_match']} of "
                 f"{rep['card_total']} early readings ({rep['card_match'] / rep['card_total']:.0%}) "
-                "equal the daily-table value for the inferred date."
+                "equal the daily value for the inferred date."
             )
     html = TEMPLATE.read_text(encoding="utf-8")
-    forwards = [asdict(p) for p in sdi.load_forwards()]
-    for marker, value in (("/*__DATA_JSON__*/[]", _js([asdict(r) for r in rows])),
+    # Only what the charts need; the full columns are in the CSV downloads.
+    data = [[r.index, r.date, float(r.price), int(r.method == "card")] for r in rows]
+    indices = {slug: asdict(ix) for slug, ix in sdi.INDICES.items()}
+    forwards = [[p.gpu, p.date, int(p.tenor_months), float(p.term_rate), float(p.forward_rate)]
+                for p in sdi.load_forwards()]
+    for marker, value in (("/*__DATA_JSON__*/[]", _js(data)),
+                          ("/*__INDEX_JSON__*/{}", _js(indices)),
                           ("/*__FORWARD_JSON__*/[]", _js(forwards)),
                           ("/*__META_JSON__*/{}", _js(meta))):
         if marker not in html:
@@ -50,7 +55,7 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     (OUT.parent / ".nojekyll").touch()
-    print(f"wrote {OUT.relative_to(ROOT)} with {len(rows)} spot readings and "
+    print(f"wrote {OUT.relative_to(ROOT)} with {len(rows)} readings of {len(indices)} indices and "
           f"{len(forwards)} forward-curve points")
     return 0
 

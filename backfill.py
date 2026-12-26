@@ -1,12 +1,12 @@
 """One-off backfill of past index values from the Internet Archive's Wayback Machine.
 
-For every archived capture of the H100 / A100 / B200 pages it extracts:
-  * the 30-day daily table (captures from ~30 Oct 2026 on) -> full daily history
-  * the "Other Silicon Indices" price cards (older captures too) -> sparse points
+For every archived capture of the overview page and of each index's own page it extracts:
+  * the embedded daily readings (up to 30 days; captures from late Sep 2026 on) -> daily history
+  * the "Other Silicon Indices" price cards (older captures too)               -> sparse points
 
 Raw captures are cached under cache/wayback/ so re-runs don't hit archive.org again.
 Card dates are inferred from capture time; the script reports how often card
-values agree with table values where both exist, so you can judge that guess.
+values agree with daily values where both exist, so you can judge that guess.
 """
 
 from __future__ import annotations
@@ -15,13 +15,13 @@ import argparse
 import json
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import sdi
 
-# Table captures hold 30 days; taking one every 25 days leaves a 5-day overlap.
+# Captures hold 30 days; taking one every 25 days leaves a 5-day overlap.
 TABLE_STRIDE_DAYS = 25
 
 CDX_URL = "https://web.archive.org/cdx/search/cdx"
@@ -30,8 +30,14 @@ CACHE_DIR = Path(__file__).parent / "cache" / "wayback"
 FORWARD_PAGE = "products/forward-curve"
 
 
+# cache folder -> page. The hyperscaler and token series share a page with another index.
+PAGES = {"overview": sdi.OVERVIEW_PAGE,
+         **{slug: ix.page for slug, ix in sdi.INDICES.items()
+            if slug in ("llm-token", "ram-gddr6") or ix.group == "neo-cloud"}}
+
+
 def page_for(slug: str) -> str:
-    return FORWARD_PAGE if slug == "forward-curve" else f"products/silicon-index/{slug}"
+    return FORWARD_PAGE if slug == "forward-curve" else PAGES[slug]
 
 
 def list_captures(slug: str) -> list[str]:
@@ -59,18 +65,18 @@ def get_capture(slug: str, ts: str, delay: float) -> tuple[str, bool]:
 
 
 def card_vs_table_report(readings: list[sdi.Reading]) -> tuple[int, int]:
-    table = {(r.date, r.gpu): r.price_usd_per_hr for r in readings if r.method == "table"}
+    table = {(r.date, r.index): r.price for r in readings if r.method == "table"}
     match = total = 0
     misses: list[str] = []
     for r in readings:
-        if r.method != "card" or (r.date, r.gpu) not in table:
+        if r.method != "card" or (r.date, r.index) not in table:
             continue
         total += 1
-        if r.price_usd_per_hr == table[(r.date, r.gpu)]:
+        if r.price == table[(r.date, r.index)]:
             match += 1
         elif len(misses) < 8:
-            misses.append(f"    {r.gpu} {r.date}: card {r.price_usd_per_hr} vs table "
-                          f"{table[(r.date, r.gpu)]} (captured {r.observed_at})")
+            misses.append(f"    {r.index} {r.date}: card {r.price} vs table "
+                          f"{table[(r.date, r.index)]} (captured {r.observed_at})")
     if total:
         print(f"card vs table check: {match}/{total} card values equal the table value "
               f"for the inferred date ({match / total:.0%})")
@@ -82,7 +88,7 @@ def card_vs_table_report(readings: list[sdi.Reading]) -> tuple[int, int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--gpus", default=",".join(sdi.GPUS), help="comma-separated slugs")
+    ap.add_argument("--pages", default=",".join(PAGES), help="comma-separated: " + ", ".join(PAGES))
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between archive.org fetches")
     ap.add_argument("--no-cards", action="store_true", help="only keep daily-table rows")
     ap.add_argument("--no-forward", action="store_true", help="skip the forward-curve page")
@@ -91,7 +97,7 @@ def main() -> int:
     args = ap.parse_args()
 
     readings: list[sdi.Reading] = []
-    for slug in args.gpus.split(","):
+    for slug in args.pages.split(","):
         captures = list_captures(slug)
         print(f"{slug}: {len(captures)} distinct captures "
               f"({captures[0][:8]} .. {captures[-1][:8]})" if captures else f"{slug}: none")
@@ -100,7 +106,7 @@ def main() -> int:
         for i, ts in enumerate(captures, 1):
             seen_at = datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
             cached = (CACHE_DIR / slug / f"{ts}.html").exists()
-            # Once captures carry the 30-day table, one every TABLE_STRIDE days covers
+            # Once captures carry 30 days of readings, one every TABLE_STRIDE days covers
             # every date; skip the others unless already cached (or --all is given).
             if (not args.all and not cached and last_table_at is not None
                     and seen_at - last_table_at < timedelta(days=TABLE_STRIDE_DAYS)
@@ -113,8 +119,12 @@ def main() -> int:
                 print(f"  {ts}: skipped ({exc})", file=sys.stderr)
                 continue
             fetched += was_fetched
-            t = sdi.parse_table(html, slug, source="wayback", observed_at=seen_at)
-            if len(t) >= 20:
+            if slug == "overview":
+                t, _ = sdi.parse_series(html, source="wayback", observed_at=seen_at)
+            else:
+                t, _ = sdi.parse_page(html, slug, source="wayback", observed_at=seen_at)
+            per_index = Counter(r.index for r in t)
+            if per_index and min(per_index.values()) >= 20:
                 last_table_at = seen_at
             c = [] if args.no_cards else sdi.parse_cards(html, source="wayback", observed_at=seen_at)
             readings += t + c
@@ -122,7 +132,7 @@ def main() -> int:
             n_cards += len(c)
             if i % 10 == 0:
                 print(f"  {i}/{len(captures)} captures processed")
-        print(f"  -> {n_table} table rows, {n_cards} card values ({fetched} downloaded, "
+        print(f"  -> {n_table} daily readings, {n_cards} card values ({fetched} downloaded, "
               f"{len(captures) - fetched - skipped} from cache, {skipped} skipped as redundant)")
 
     # Forward curve: archived copies before late Oct 2026 load the curve in an iframe
@@ -152,7 +162,7 @@ def main() -> int:
         dropped = [r for r in readings if r.method == "card" and r.observed_at in bad_caps]
         readings = [r for r in readings if not (r.method == "card" and r.observed_at in bad_caps)]
         print(f"dropped {len(dropped)} card values from {len(bad_caps)} suspect capture(s): "
-              + ", ".join(sorted({f"{r.gpu} {r.date} {r.price_usd_per_hr}" for r in dropped})))
+              + ", ".join(sorted({f"{r.index} {r.date} {r.price}" for r in dropped})))
 
     match, total = card_vs_table_report(readings)
     report = sdi.DATA_FILE.parent / "backfill_report.json"
@@ -171,12 +181,12 @@ def main() -> int:
     print(f"saved {len(merged)} rows to {sdi.DATA_FILE.name}: "
           f"{stats['added']} new, {stats['revised']} replaced with a better/later value")
 
-    per_gpu: dict[str, list[sdi.Reading]] = defaultdict(list)
+    by_index: dict[str, list[sdi.Reading]] = defaultdict(list)
     for r in merged:
-        per_gpu[r.gpu].append(r)
-    for gpu, rs in sorted(per_gpu.items()):
+        by_index[r.index].append(r)
+    for slug, rs in by_index.items():
         tables = [r for r in rs if r.method == "table"]
-        print(f"  {gpu}: {len(rs)} days total, daily table from "
+        print(f"  {slug}: {len(rs)} days total, daily series from "
               f"{tables[0].date if tables else '-'}; earliest point {rs[0].date}")
     return 0
 

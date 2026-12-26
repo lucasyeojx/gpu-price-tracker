@@ -51,7 +51,7 @@ jobs:
 
       - name: Rebuild Excel and CSV exports (docs/exports)
         if: ${{ always() }}
-        run: python export_by_gpu.py
+        run: python export_files.py
 
       - name: Commit updated data and dashboard
         if: ${{ always() }}
