@@ -898,364 +898,364 @@ date,index,group,ticker,price,unit,method,source,observed_at
 2026-11-25,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,wayback,2026-12-25T17:03:35Z
 2026-11-25,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,wayback,2026-12-25T17:03:35Z
 2026-11-25,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,wayback,2026-12-25T17:03:35Z
-2026-11-25,llm-token,llm-token,SDLLMTK,0.6104,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-25,llm-token-open,llm-token,,0.3319,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-25,llm-token-proprietary,llm-token,,2.2023,USD/M tokens,table,live,2026-12-26T16:56:39Z
+2026-11-25,llm-token,llm-token,SDLLMTK,0.6104,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-25,llm-token-open,llm-token,,0.3319,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-25,llm-token-proprietary,llm-token,,2.2023,USD/M tokens,table,live,2026-12-26T17:01:11Z
 2026-11-25,ram-gddr6,memory,,19.73,USD/GB,table,wayback,2026-12-25T17:03:35Z
-2026-11-26,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,b200,neo-cloud,SDB200RT,7.02,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,h200,neo-cloud,,3.71,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-26,llm-token,llm-token,SDLLMTK,0.6042,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-26,llm-token-open,llm-token,,0.3246,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-26,llm-token-proprietary,llm-token,,2.1859,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-26,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-11-27,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,b200,neo-cloud,SDB200RT,7.02,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-27,llm-token,llm-token,SDLLMTK,0.5977,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-27,llm-token-open,llm-token,,0.3207,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-27,llm-token-proprietary,llm-token,,2.1952,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-27,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-11-28,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,h200,neo-cloud,,3.56,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-28,llm-token,llm-token,SDLLMTK,0.5879,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-28,llm-token-open,llm-token,,0.3145,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-28,llm-token-proprietary,llm-token,,2.2033,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-28,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-11-29,h100,neo-cloud,SDH100RT,3.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,h200,neo-cloud,,3.56,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-29,llm-token,llm-token,SDLLMTK,0.5872,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-29,llm-token-open,llm-token,,0.3103,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-29,llm-token-proprietary,llm-token,,2.2707,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-29,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-11-30,h100,neo-cloud,SDH100RT,3.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,h200,neo-cloud,,3.53,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,b300,neo-cloud,,7.83,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-11-30,llm-token,llm-token,SDLLMTK,0.5833,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-30,llm-token-open,llm-token,,0.3055,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-30,llm-token-proprietary,llm-token,,2.3075,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-11-30,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-01,h100,neo-cloud,SDH100RT,3.10,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,a100,neo-cloud,SDA100RT,1.74,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,b200,neo-cloud,SDB200RT,7.48,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,b300,neo-cloud,,8.56,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,h100-hyperscaler,hyperscaler,,7.05,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-01,llm-token,llm-token,SDLLMTK,0.6020,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-01,llm-token-open,llm-token,,0.3082,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-01,llm-token-proprietary,llm-token,,2.4466,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-01,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-02,h100,neo-cloud,SDH100RT,3.12,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,b200,neo-cloud,SDB200RT,7.49,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,b300,neo-cloud,,8.71,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-02,llm-token,llm-token,SDLLMTK,0.6096,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-02,llm-token-open,llm-token,,0.2930,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-02,llm-token-proprietary,llm-token,,2.4773,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-02,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-03,h100,neo-cloud,SDH100RT,3.21,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,h200,neo-cloud,,3.71,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,b300,neo-cloud,,8.71,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-03,llm-token,llm-token,SDLLMTK,0.6437,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-03,llm-token-open,llm-token,,0.3005,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-03,llm-token-proprietary,llm-token,,2.5054,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-03,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-04,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,b200,neo-cloud,SDB200RT,7.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-04,llm-token,llm-token,SDLLMTK,0.6825,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-04,llm-token-open,llm-token,,0.3167,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-04,llm-token-proprietary,llm-token,,2.5470,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-04,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-05,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,b200,neo-cloud,SDB200RT,7.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,h200,neo-cloud,,3.77,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-05,llm-token,llm-token,SDLLMTK,0.7334,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-05,llm-token-open,llm-token,,0.3464,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-05,llm-token-proprietary,llm-token,,2.5604,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-05,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-06,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,b200,neo-cloud,SDB200RT,7.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-06,llm-token,llm-token,SDLLMTK,0.7665,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-06,llm-token-open,llm-token,,0.3608,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-06,llm-token-proprietary,llm-token,,2.5868,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-06,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-07,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,b200,neo-cloud,SDB200RT,7.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,h200,neo-cloud,,3.66,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,b300,neo-cloud,,8.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,h100-hyperscaler,hyperscaler,,7.02,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-07,llm-token,llm-token,SDLLMTK,0.7864,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-07,llm-token-open,llm-token,,0.3676,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-07,llm-token-proprietary,llm-token,,2.5946,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-07,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-08,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,h200,neo-cloud,,3.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,b300,neo-cloud,,8.64,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-08,llm-token,llm-token,SDLLMTK,0.8048,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-08,llm-token-open,llm-token,,0.3726,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-08,llm-token-proprietary,llm-token,,2.6200,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-08,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-09,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,h200,neo-cloud,,3.66,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,b300,neo-cloud,,8.51,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-09,llm-token,llm-token,SDLLMTK,0.8266,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-09,llm-token-open,llm-token,,0.3744,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-09,llm-token-proprietary,llm-token,,2.6291,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-09,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-10,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-10,llm-token,llm-token,SDLLMTK,0.8489,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-10,llm-token-open,llm-token,,0.3888,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-10,llm-token-proprietary,llm-token,,2.6515,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-10,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-11,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-11,llm-token,llm-token,SDLLMTK,0.8701,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-11,llm-token-open,llm-token,,0.3987,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-11,llm-token-proprietary,llm-token,,2.6693,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-11,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-12,h100,neo-cloud,SDH100RT,3.17,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,h200,neo-cloud,,3.67,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-12,llm-token,llm-token,SDLLMTK,0.8881,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-12,llm-token-open,llm-token,,0.4063,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-12,llm-token-proprietary,llm-token,,2.6737,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-12,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-13,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,b200,neo-cloud,SDB200RT,7.50,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,b300,neo-cloud,,8.98,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,h100-hyperscaler,hyperscaler,,7.09,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-13,llm-token,llm-token,SDLLMTK,0.9039,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-13,llm-token-open,llm-token,,0.4182,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-13,llm-token-proprietary,llm-token,,2.6080,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-13,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-14,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-14,llm-token,llm-token,SDLLMTK,0.9191,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-14,llm-token-open,llm-token,,0.4242,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-14,llm-token-proprietary,llm-token,,2.5975,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-14,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-15,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-15,llm-token,llm-token,SDLLMTK,0.9390,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-15,llm-token-open,llm-token,,0.4322,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-15,llm-token-proprietary,llm-token,,2.6049,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-15,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-16,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-16,llm-token,llm-token,SDLLMTK,0.9748,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-16,llm-token-open,llm-token,,0.4342,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-16,llm-token-proprietary,llm-token,,2.6022,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-16,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-17,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-17,llm-token,llm-token,SDLLMTK,0.9453,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-17,llm-token-open,llm-token,,0.4312,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-17,llm-token-proprietary,llm-token,,2.5921,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-17,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-18,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,b300,neo-cloud,,9.00,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-18,llm-token,llm-token,SDLLMTK,0.9043,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-18,llm-token-open,llm-token,,0.4259,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-18,llm-token-proprietary,llm-token,,2.5804,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-18,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-19,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,b300,neo-cloud,,9.00,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-19,llm-token,llm-token,SDLLMTK,0.8879,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-19,llm-token-open,llm-token,,0.4188,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-19,llm-token-proprietary,llm-token,,2.5863,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-19,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-20,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,b300,neo-cloud,,8.97,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,h100-hyperscaler,hyperscaler,,7.15,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-20,llm-token,llm-token,SDLLMTK,0.8758,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-20,llm-token-open,llm-token,,0.4147,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-20,llm-token-proprietary,llm-token,,2.5845,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-20,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-21,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,a100,neo-cloud,SDA100RT,1.77,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,b200,neo-cloud,SDB200RT,7.57,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,h200,neo-cloud,,3.74,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-21,llm-token,llm-token,SDLLMTK,0.8624,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-21,llm-token-open,llm-token,,0.4136,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-21,llm-token-proprietary,llm-token,,2.5868,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-21,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-22,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,a100,neo-cloud,SDA100RT,1.73,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,b200,neo-cloud,SDB200RT,7.52,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-22,llm-token,llm-token,SDLLMTK,0.8433,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-22,llm-token-open,llm-token,,0.4225,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-22,llm-token-proprietary,llm-token,,2.5721,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-22,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-23,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,a100,neo-cloud,SDA100RT,1.73,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,b200,neo-cloud,SDB200RT,7.52,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-23,llm-token,llm-token,SDLLMTK,0.8161,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-23,llm-token-open,llm-token,,0.4140,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-23,llm-token-proprietary,llm-token,,2.5702,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-23,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-24,h100,neo-cloud,SDH100RT,3.17,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,a100,neo-cloud,SDA100RT,1.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,b200,neo-cloud,SDB200RT,7.47,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,h200,neo-cloud,,3.80,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-24,llm-token,llm-token,SDLLMTK,0.7773,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-24,llm-token-open,llm-token,,0.3953,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-24,llm-token-proprietary,llm-token,,2.5555,USD/M tokens,table,live,2026-12-26T16:56:39Z
-2026-12-24,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T16:56:39Z
-2026-12-25,h100,neo-cloud,SDH100RT,3.12,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,a100,neo-cloud,SDA100RT,1.72,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,b200,neo-cloud,SDB200RT,7.34,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,b300,neo-cloud,,8.46,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T16:56:39Z
-2026-12-25,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T16:56:39Z
+2026-11-26,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,b200,neo-cloud,SDB200RT,7.02,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,h200,neo-cloud,,3.71,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-26,llm-token,llm-token,SDLLMTK,0.6042,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-26,llm-token-open,llm-token,,0.3246,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-26,llm-token-proprietary,llm-token,,2.1859,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-26,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-11-27,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,b200,neo-cloud,SDB200RT,7.02,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-27,llm-token,llm-token,SDLLMTK,0.5977,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-27,llm-token-open,llm-token,,0.3207,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-27,llm-token-proprietary,llm-token,,2.1952,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-27,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-11-28,h100,neo-cloud,SDH100RT,3.07,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,h200,neo-cloud,,3.56,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-28,llm-token,llm-token,SDLLMTK,0.5879,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-28,llm-token-open,llm-token,,0.3145,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-28,llm-token-proprietary,llm-token,,2.2033,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-28,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-11-29,h100,neo-cloud,SDH100RT,3.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,h200,neo-cloud,,3.56,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,b300,neo-cloud,,7.84,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,mi300x,neo-cloud,,2.78,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-29,llm-token,llm-token,SDLLMTK,0.5872,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-29,llm-token-open,llm-token,,0.3103,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-29,llm-token-proprietary,llm-token,,2.2707,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-29,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-11-30,h100,neo-cloud,SDH100RT,3.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,a100,neo-cloud,SDA100RT,1.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,b200,neo-cloud,SDB200RT,7.21,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,h200,neo-cloud,,3.53,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,b300,neo-cloud,,7.83,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-11-30,llm-token,llm-token,SDLLMTK,0.5833,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-30,llm-token-open,llm-token,,0.3055,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-30,llm-token-proprietary,llm-token,,2.3075,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-11-30,ram-gddr6,memory,,19.73,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-01,h100,neo-cloud,SDH100RT,3.10,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,a100,neo-cloud,SDA100RT,1.74,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,b200,neo-cloud,SDB200RT,7.48,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,b300,neo-cloud,,8.56,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,h100-hyperscaler,hyperscaler,,7.05,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-01,llm-token,llm-token,SDLLMTK,0.6020,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-01,llm-token-open,llm-token,,0.3082,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-01,llm-token-proprietary,llm-token,,2.4466,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-01,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-02,h100,neo-cloud,SDH100RT,3.12,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,b200,neo-cloud,SDB200RT,7.49,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,b300,neo-cloud,,8.71,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,mi300x,neo-cloud,,2.79,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-02,llm-token,llm-token,SDLLMTK,0.6096,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-02,llm-token-open,llm-token,,0.2930,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-02,llm-token-proprietary,llm-token,,2.4773,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-02,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-03,h100,neo-cloud,SDH100RT,3.21,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,h200,neo-cloud,,3.71,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,b300,neo-cloud,,8.71,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-03,llm-token,llm-token,SDLLMTK,0.6437,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-03,llm-token-open,llm-token,,0.3005,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-03,llm-token-proprietary,llm-token,,2.5054,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-03,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-04,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,b200,neo-cloud,SDB200RT,7.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-04,llm-token,llm-token,SDLLMTK,0.6825,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-04,llm-token-open,llm-token,,0.3167,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-04,llm-token-proprietary,llm-token,,2.5470,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-04,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-05,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,b200,neo-cloud,SDB200RT,7.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,h200,neo-cloud,,3.77,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-05,llm-token,llm-token,SDLLMTK,0.7334,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-05,llm-token-open,llm-token,,0.3464,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-05,llm-token-proprietary,llm-token,,2.5604,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-05,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-06,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,b200,neo-cloud,SDB200RT,7.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,b300,neo-cloud,,8.61,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,h100-hyperscaler,hyperscaler,,7.04,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-06,llm-token,llm-token,SDLLMTK,0.7665,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-06,llm-token-open,llm-token,,0.3608,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-06,llm-token-proprietary,llm-token,,2.5868,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-06,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-07,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,b200,neo-cloud,SDB200RT,7.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,h200,neo-cloud,,3.66,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,b300,neo-cloud,,8.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,h100-hyperscaler,hyperscaler,,7.02,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-07,llm-token,llm-token,SDLLMTK,0.7864,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-07,llm-token-open,llm-token,,0.3676,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-07,llm-token-proprietary,llm-token,,2.5946,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-07,ram-gddr6,memory,,20.00,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-08,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,h200,neo-cloud,,3.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,b300,neo-cloud,,8.64,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-08,llm-token,llm-token,SDLLMTK,0.8048,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-08,llm-token-open,llm-token,,0.3726,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-08,llm-token-proprietary,llm-token,,2.6200,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-08,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-09,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,h200,neo-cloud,,3.66,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,b300,neo-cloud,,8.51,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-09,llm-token,llm-token,SDLLMTK,0.8266,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-09,llm-token-open,llm-token,,0.3744,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-09,llm-token-proprietary,llm-token,,2.6291,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-09,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-10,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-10,llm-token,llm-token,SDLLMTK,0.8489,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-10,llm-token-open,llm-token,,0.3888,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-10,llm-token-proprietary,llm-token,,2.6515,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-10,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-11,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-11,llm-token,llm-token,SDLLMTK,0.8701,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-11,llm-token-open,llm-token,,0.3987,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-11,llm-token-proprietary,llm-token,,2.6693,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-11,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-12,h100,neo-cloud,SDH100RT,3.17,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,b200,neo-cloud,SDB200RT,7.68,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,h200,neo-cloud,,3.67,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,b300,neo-cloud,,9.03,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,h100-hyperscaler,hyperscaler,,7.08,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-12,llm-token,llm-token,SDLLMTK,0.8881,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-12,llm-token-open,llm-token,,0.4063,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-12,llm-token-proprietary,llm-token,,2.6737,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-12,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-13,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,a100,neo-cloud,SDA100RT,1.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,b200,neo-cloud,SDB200RT,7.50,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,b300,neo-cloud,,8.98,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,mi300x,neo-cloud,,3.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,h100-hyperscaler,hyperscaler,,7.09,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-13,llm-token,llm-token,SDLLMTK,0.9039,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-13,llm-token-open,llm-token,,0.4182,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-13,llm-token-proprietary,llm-token,,2.6080,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-13,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-14,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,h100-hyperscaler,hyperscaler,,7.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-14,llm-token,llm-token,SDLLMTK,0.9191,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-14,llm-token-open,llm-token,,0.4242,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-14,llm-token-proprietary,llm-token,,2.5975,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-14,ram-gddr6,memory,,20.10,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-15,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-15,llm-token,llm-token,SDLLMTK,0.9390,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-15,llm-token-open,llm-token,,0.4322,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-15,llm-token-proprietary,llm-token,,2.6049,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-15,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-16,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-16,llm-token,llm-token,SDLLMTK,0.9748,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-16,llm-token-open,llm-token,,0.4342,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-16,llm-token-proprietary,llm-token,,2.6022,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-16,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-17,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,b200,neo-cloud,SDB200RT,7.55,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,b300,neo-cloud,,9.06,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,a100-hyperscaler,hyperscaler,,3.93,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-17,llm-token,llm-token,SDLLMTK,0.9453,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-17,llm-token-open,llm-token,,0.4312,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-17,llm-token-proprietary,llm-token,,2.5921,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-17,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-18,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,h200,neo-cloud,,3.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,b300,neo-cloud,,9.00,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-18,llm-token,llm-token,SDLLMTK,0.9043,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-18,llm-token-open,llm-token,,0.4259,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-18,llm-token-proprietary,llm-token,,2.5804,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-18,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-19,h100,neo-cloud,SDH100RT,3.18,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,b300,neo-cloud,,9.00,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-19,llm-token,llm-token,SDLLMTK,0.8879,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-19,llm-token-open,llm-token,,0.4188,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-19,llm-token-proprietary,llm-token,,2.5863,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-19,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-20,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,a100,neo-cloud,SDA100RT,1.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,b200,neo-cloud,SDB200RT,7.54,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,h200,neo-cloud,,3.69,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,b300,neo-cloud,,8.97,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,h100-hyperscaler,hyperscaler,,7.15,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-20,llm-token,llm-token,SDLLMTK,0.8758,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-20,llm-token-open,llm-token,,0.4147,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-20,llm-token-proprietary,llm-token,,2.5845,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-20,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-21,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,a100,neo-cloud,SDA100RT,1.77,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,b200,neo-cloud,SDB200RT,7.57,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,h200,neo-cloud,,3.74,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-21,llm-token,llm-token,SDLLMTK,0.8624,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-21,llm-token-open,llm-token,,0.4136,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-21,llm-token-proprietary,llm-token,,2.5868,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-21,ram-gddr6,memory,,20.16,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-22,h100,neo-cloud,SDH100RT,3.20,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,a100,neo-cloud,SDA100RT,1.73,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,b200,neo-cloud,SDB200RT,7.52,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,h200,neo-cloud,,3.75,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-22,llm-token,llm-token,SDLLMTK,0.8433,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-22,llm-token-open,llm-token,,0.4225,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-22,llm-token-proprietary,llm-token,,2.5721,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-22,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-23,h100,neo-cloud,SDH100RT,3.19,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,a100,neo-cloud,SDA100RT,1.73,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,b200,neo-cloud,SDB200RT,7.52,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,h200,neo-cloud,,3.76,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,h100-hyperscaler,hyperscaler,,7.13,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-23,llm-token,llm-token,SDLLMTK,0.8161,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-23,llm-token-open,llm-token,,0.4140,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-23,llm-token-proprietary,llm-token,,2.5702,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-23,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-24,h100,neo-cloud,SDH100RT,3.17,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,a100,neo-cloud,SDA100RT,1.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,b200,neo-cloud,SDB200RT,7.47,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,h200,neo-cloud,,3.80,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,b300,neo-cloud,,8.65,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-24,llm-token,llm-token,SDLLMTK,0.7773,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-24,llm-token-open,llm-token,,0.3953,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-24,llm-token-proprietary,llm-token,,2.5555,USD/M tokens,table,live,2026-12-26T17:01:11Z
+2026-12-24,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T17:01:11Z
+2026-12-25,h100,neo-cloud,SDH100RT,3.12,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,a100,neo-cloud,SDA100RT,1.72,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,b200,neo-cloud,SDB200RT,7.34,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,h200,neo-cloud,,3.70,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,b300,neo-cloud,,8.46,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,mi300x,neo-cloud,,3.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,h100-hyperscaler,hyperscaler,,7.14,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,a100-hyperscaler,hyperscaler,,3.92,USD/GPU-hour,table,live,2026-12-26T17:01:11Z
+2026-12-25,ram-gddr6,memory,,20.53,USD/GB,table,live,2026-12-26T17:01:11Z
