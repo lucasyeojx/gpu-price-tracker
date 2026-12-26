@@ -14,8 +14,9 @@ spreads, at `docs/index.html`.
 | `scrape.py` | Daily job. Reads the 30-day table on each GPU page into `data/prices.csv`, and the forward curve page into `data/forwards.csv`. Fails (exit 1) if a page yields fewer than 20 rows or a GPU's curve is missing, which usually means the layout changed. Warns if the curve's month 0 differs from the spot index. |
 | `backfill.py` | One-off. Pulls the same table (and, for older captures, the price cards) out of archived copies of the pages. Caches raw captures in `cache/` (not committed). |
 | `build_dashboard.py` | Writes `docs/index.html` from `dashboard/template.html` with the data embedded. |
+| `export_by_gpu.py` | Writes `docs/exports/gpu_spot_forward.xlsx` (one sheet per GPU: Date, Spot Price, Forward Price) and one CSV per GPU. Forward Price is the 6-month implied forward; use `--tenor N` for another month. |
 | `sdi.py` | Shared fetching, parsing and CSV merge logic. |
-| `.github/workflows/scrape-gpu-prices.yml` | Runs scrape and dashboard build daily and commits the results. |
+| `.github/workflows/scrape-gpu-prices.yml` | Runs the scrape, dashboard build and exports daily and commits the results. |
 
 ## Run locally
 
@@ -24,6 +25,7 @@ pip install -r requirements.txt
 python backfill.py      # once; slow (archive.org rate limits), resumes from cache
 python scrape.py        # today's values
 python build_dashboard.py
+python export_by_gpu.py # Excel and CSV files in docs/exports
 start docs\index.html
 ```
 
@@ -44,7 +46,9 @@ The dashboard loads d3 from cdnjs, so it needs an internet connection to draw th
 GitHub cron runs in UTC. Silicon Data publishes the day's value at roughly 11:00 to 12:15
 New York time (inferred from Wayback capture times: 15:00 to 16:15 UTC in summer, 16:00 to
 17:15 UTC in winter). The workflow runs at **18:30 UTC**, after publication in both EST and EDT,
-plus a backup run at **23:30 UTC**. The forward curve is recalculated each business day.
+plus a backup run at **23:30 UTC**. GitHub often starts
+scheduled runs 3 to 5 hours late, which is still before the next day's value. A new forward curve
+is published each day.
 Each page carries 30 days, so late or skipped runs lose nothing. Committing data every day also
 stops GitHub from disabling the schedule after 60 days without repository activity.
 

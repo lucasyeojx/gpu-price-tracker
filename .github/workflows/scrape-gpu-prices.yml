@@ -5,7 +5,8 @@ on:
     # GitHub cron is always UTC. Silicon Data publishes the day's index between
     # ~16:30 and ~17:15 UTC (around noon in New York). 18:30 UTC is after that in
     # both EST (13:30) and EDT (14:30), so no daylight-saving adjustment is needed.
-    # Scheduled runs can start up to ~1 h late; the 23:30 run is a backup.
+    # Scheduled runs often start 3-5 h late (seen Dec 2026); the 23:30 run is a backup.
+    # Even then both finish before the next day's value is published.
     # Each page holds 30 days, so even a few missed runs lose nothing.
     - cron: "30 18 * * *"
     - cron: "30 23 * * *"
@@ -47,6 +48,10 @@ jobs:
       - name: Rebuild dashboard (docs/index.html)
         if: ${{ always() }}
         run: python build_dashboard.py
+
+      - name: Rebuild Excel and CSV exports (docs/exports)
+        if: ${{ always() }}
+        run: python export_by_gpu.py
 
       - name: Commit updated data and dashboard
         if: ${{ always() }}

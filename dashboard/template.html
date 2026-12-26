@@ -98,6 +98,7 @@ details ul { line-height: 1.55; max-width: 66em; }
     <label class="check"><input type="checkbox" id="cards"> Include sparse early readings (before the daily series)</label>
     <label>Download CSV<span style="display:flex; gap:8px"><button id="dl" type="button">Spot prices</button><button id="dl_fwd" type="button">Forward curves</button></span></label>
   </section>
+  <p class="muted" id="exports" style="margin-top:-8px">Spot and forward by GPU (Date, Spot Price, Forward Price): <a href="exports/gpu_spot_forward.xlsx" download style="color:inherit">Excel workbook, one sheet per GPU</a> · CSV: <a href="exports/h100_spot_forward.csv" download style="color:inherit">H100</a>, <a href="exports/a100_spot_forward.csv" download style="color:inherit">A100</a>, <a href="exports/b200_spot_forward.csv" download style="color:inherit">B200</a>. Forward Price is the 6-month implied forward rate; it is blank before 19 Dec 2026, when collection started.</p>
 
   <section>
     <div class="rowhead"><h2 id="c_title"></h2><span class="muted" id="c_range"></span></div>
@@ -161,7 +162,7 @@ details ul { line-height: 1.55; max-width: 66em; }
     <div class="tablewrap" style="max-height:none; margin-top:12px"><table class="dict">
       <thead><tr><th>Column in forwards.csv</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><code>date</code></td><td>The curve's date, from Silicon Data's “As of …” label (curves are recalculated every business day).</td></tr>
+        <tr><td><code>date</code></td><td>The curve's date, from Silicon Data's “As of …” label (a new curve is published each day).</td></tr>
         <tr><td><code>tenor_months</code></td><td>Months ahead, 0 to 6. Month 0 is spot and equals that day's index value.</td></tr>
         <tr><td><code>term_rate</code></td><td>USD per GPU-hour to lock in a rental lasting this many months, starting today (Silicon Data's “term structure”).</td></tr>
         <tr><td><code>forward_rate</code></td><td>USD per GPU-hour implied for a one-month rental starting this many months from now, derived from the term rates by no-arbitrage (Silicon Data's “implied forward rate”).</td></tr>
@@ -445,7 +446,7 @@ function renderForward() {
   document.getElementById('f_asof').textContent = `Latest curve: ${fmtDate(parse(FLAST))}`;
   document.getElementById('f_hist').textContent = FDATES.length > 1
     ? `${FDATES.length} daily curves, ${fmtDate(parse(FDATES[0]))} – ${fmtDate(parse(FLAST))}.`
-    : `Forward history starts on ${fmtDate(parse(FDATES[0]))}: the public page shows only the latest curve, so one curve is added each business day from then on.`;
+    : `Forward history starts on ${fmtDate(parse(FDATES[0]))}: the public page shows only the latest curve, so one curve is added each day from then on.`;
 
   const box = document.getElementById('f_curves'); box.replaceChildren();
   for (const g of GPUS) {
